@@ -1,5 +1,17 @@
 # How To Secure A Linux Server
 
+
+---
+
+> [!NOTE]
+> **🌌 Integración Megacore (Megasoft)**
+> Este repositorio forma parte del ecosistema local de Megasoft y está configurado bajo los estándares de **Megacore**:
+> - 🛡️ **`no-mistakes`**: Calidad y pruebas automatizadas pre-push definidas en [.no-mistakes.yaml](file://./.no-mistakes.yaml).
+> - 🧠 **`codebase-memory-mcp`**: Estructurado para indexación y consulta rápida mediante el Grafo de Conocimiento del Copilot.
+
+---
+
+
 An evolving how-to guide for securing a Linux server that, hopefully, also teaches you a little about security and why it matters.
 
 [![CC-BY-SA](https://i.creativecommons.org/l/by-sa/4.0/88x31.png)](#license)
