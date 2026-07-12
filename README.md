@@ -1,129 +1,117 @@
-# 🌌 Megacore
+# 🛡️ How-To-Secure-A-Linux-Server
 
-> El estándar central de gobernanza, documentación, calidad de código y base de conocimiento común para todos los repositorios de Megasoft.
-
-**Megacore** define los cimientos comunes y las herramientas transversales aplicadas a todos los proyectos de desarrollo en este entorno para asegurar que la interacción con agentes de Inteligencia Artificial (IA) y el flujo de desarrollo sigan estándares uniformes, limpios y eficientes.
-
-## 🛠️ Los 6 Pilares de Megacore y su Ecosistema (2026)
-
-El stack de **Megacore** se compone de seis pilares metodológicos, potenciados por utilidades clave de alto rendimiento ("Hype 2026") para la terminal y flujos de IA:
-
-```mermaid
-flowchart TD
-    A[Repositorio Megacore] --> B[1. no-mistakes: Git Proxy & Filtro de Slop]
-    A --> C[2. codebase-memory-mcp & Understand-Anything: Base de Conocimiento]
-    A --> D[3. openwiki & OmniRoute: Documentación & FinOps]
-    A --> E[4. open-source: Gobernanza & CRA]
-    A --> F[5. lucide: Iconografía Estandarizada]
-    A --> G[6. mem0: Memoria de Agentes de IA]
-
-    style A fill:#1a1b26,stroke:#7aa2f7,stroke-width:2px,color:#fff
-    style B fill:#24283b,stroke:#f7768e,stroke-width:1px,color:#fff
-    style C fill:#24283b,stroke:#7abc89,stroke-width:1px,color:#fff
-    style D fill:#24283b,stroke:#e0af68,stroke-width:1px,color:#fff
-    style E fill:#24283b,stroke:#bb9af7,stroke-width:1px,color:#fff
-    style F fill:#24283b,stroke:#2ac3de,stroke-width:1px,color:#fff
-    style G fill:#24283b,stroke:#9d7cd8,stroke-width:1px,color:#fff
-```
-
-### 1. 🛡️ `no-mistakes` (Git Proxy & Calidad)
-Evita la inserción de código defectuoso generado por IA ("AI slop") en las ramas principales. Intercepta los pushes (`git push no-mistakes`), levanta un entorno de trabajo aislado (*worktree* desechable) y ejecuta pipelines de validación (tests, linter, compilación) antes de propagar los cambios.
-* **Fichero de configuración:** `.no-mistakes.yaml` en la raíz del proyecto.
-* **Hype Tools de Apoyo:**
-  * **`yazi`:** Utilizado para la navegación asíncrona rápida en terminal por los directorios temporales generados por el proxy.
-  * **`bumblebee`:** Integrado para realizar auditorías automáticas de dependencias y MCPs antes de validar la subida del código.
-
-### 2. 🧠 `codebase-memory-mcp` & `Understand-Anything` (Base de Conocimiento)
-Indexa el código del repositorio en un grafo de conocimiento persistente. Permite a los agentes de IA comprender la arquitectura del proyecto, dependencias y flujos en milisegundos.
-* **Herramienta Visual:** **Understand-Anything** mapea el código por dominios de negocio y genera un cuadro de mando local interactivo en el puerto `3030`.
-* **Fichero de configuración:** `.understand-anything/config.json`
-* **Comando de inicialización:** `/understand` en el agente de IA para compilar el grafo.
-
-### 3. 📖 `openwiki` & `OmniRoute` (Documentación & FinOps)
-Genera, estructura y mantiene la documentación técnica actualizada a partir del propio código fuente y las decisiones de diseño del repositorio de forma autónoma.
-* **FinOps (Optimización):** Integrado con **OmniRoute** (local proxy en `localhost:20128`) para centralizar API keys, compilar llamadas con un 15-95% de ahorro de tokens y aplicar redirección automática de fallos (smart fallback) entre proveedores.
-* **Comando de inicialización:** `openwiki --init` o `openwiki` para chat.
-
-### 4. ⚖️ `open-source` (Gobernanza & Estándar)
-Estructura y genera los elementos de gobernanza y control de seguridad alineados con la directiva europea CRA (Cyber Resilience Act).
-* **Ficheros generados:** `LICENSE` (MIT), `CONTRIBUTING.md`, `SECURITY.md` (Español).
-* **Escaneo automático:** El script `scripts/security_audit.sh` (basado en Perplexity Bumblebee) analiza el supply-chain del repo en busca de paquetes sospechosos en una sola pasada de sólo lectura.
-
-### 5. 🎨 `lucide` (Iconografía Estandarizada)
-Establece a **Lucide Icons** como la biblioteca unificada de iconos vectoriales SVG para todos los frontends del ecosistema. Reemplaza cualquier conjunto personalizado de iconos por una solución ligera, modular, mantenida por la comunidad y compatible con tree-shaking.
-* **Integración rápida (HTML):**
-  ```html
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <i data-lucide="settings"></i>
-  <script>lucide.createIcons();</script>
-  ```
-* **Integración en Frameworks:** Usar paquetes nativos como `lucide-react`, `lucide-vue-next` y `lucide-svelte`.
-
-### 6. 🧠 `mem0` (Memoria Inteligente de Agentes de IA)
-Implementa el estándar de memoria persistente y auto-correctiva a largo plazo para agentes autónomos. Reemplaza la infraestructura de base de datos de `hipocampo` por **Mem0**, que autogestiona la incorporación, actualización y depuración de recuerdos de forma híbrida (Vector + Graph + KV).
-* **Fichero de configuración:** `mem0.yaml` en la raíz del proyecto.
-* **Integración en Python:**
-  ```python
-  from mem0 import Memory
-  memory = Memory.from_config("mem0.yaml")
-  memory.add("El usuario prefiere respuestas en español", user_id="andres")
-  ```
+Una guía interactiva, práctica y contenedorizada para el bastionado (hardening) y aseguramiento de servidores Linux en entornos de producción. Este repositorio no solo recopila las mejores prácticas de seguridad a nivel de kernel y de servidor web, sino que también proporciona herramientas automatizadas de auditoría y sirve una interfaz web (Wiki) totalmente optimizada para su consulta.
 
 ---
 
-## 🚀 Cómo Aplicar Megacore a un Nuevo Repositorio
+## 📝 Descripción General
 
-Para inicializar un repositorio con el estándar **Megacore**, sigue estos pasos:
+El proyecto **How-To-Secure-A-Linux-Server** es una plataforma de conocimiento y un conjunto de herramientas de automatización diseñadas para administradores de sistemas e ingenieros de seguridad. El repositorio está estructurado para cumplir una doble función:
 
-### Paso 1: Configurar la Gobernanza y Seguridad (`open-source`)
-1. Genera los archivos de políticas desde el agente conversacional ejecutando:
-   ```bash
-   /open-source
-   ```
-2. Realiza el primer escaneo de seguridad local para auditar dependencias y extensiones:
-   ```bash
-   ./scripts/security_audit.sh
-   ```
+1. **Base de Conocimiento Activa (Wiki):** Una aplicación web estática (OpenWiki) construida sobre tecnologías modernas de frontend, que recopila guías detalladas sobre la configuración segura del Kernel de Linux, optimizaciones de red y securización de servidores web.
+2. **Scripts de Auditoría y Control:** Herramientas en bash para realizar auditorías de seguridad locales y verificar el estado de cumplimiento del servidor antes de su puesta en producción.
 
-### Paso 2: Inicializar el Grafo Visual (`Understand-Anything`)
-1. Instala el plugin en tu agente de IA y genera el grafo:
-   ```bash
-   /understand
-   ```
-2. Lanza el dashboard para explorar visualmente el repositorio:
-   ```bash
-   /understand-dashboard
-   ```
+---
 
-### Paso 3: Configurar la Validación Pre-push (`no-mistakes`)
-1. Copia la configuración base:
-   ```bash
-   cp /home/asanchez/Code/forgejo/repositorios/megacore/.no-mistakes.yaml .
-   ```
-2. Empuja los cambios de forma segura a través del proxy:
-   ```bash
-   git push no-mistakes <rama>
-   ```
+## 🛠️ Tecnologías y Librerías Utilizadas
 
-### Paso 4: Inicializar la Wiki Técnica (`openwiki`)
-Lanza la generación de documentación técnica:
-```bash
-openwiki --init
-```
+El proyecto utiliza un stack tecnológico moderno orientado al rendimiento, la seguridad y la consistencia en el desarrollo:
+
+*   **Entorno de Ejecución y Servidor:** 
+    *   [Docker](https://www.docker.com/): Despliegue en contenedor mediante construcción multi-etapa (*multi-stage build*).
+    *   [Nginx](https://www.nginx.com/): Servidor web de alto rendimiento configurado bajo estrictos parámetros de seguridad (cabeceras HTTP de seguridad, TLS robusto y mitigación de DDoS).
+*   **Frontend (OpenWiki):**
+    *   [React](https://react.dev/) / [Vite](https://vitejs.dev/): Motor de la aplicación web SPA para la visualización fluida de la documentación.
+*   **Auditoría y Automatización:**
+    *   [Bumblebee](https://github.com/perplexityai/bumblebee) (por Perplexity AI): Motor de auditoría de seguridad integrado para análisis locales.
+    *   **Bash Scripting**: Automatización de chequeos de conformidad de seguridad del sistema.
+*   **Calidad de Código y Estilo:**
+    *   [Biome](https://biomejs.dev/): Formateador y linter ultrarrápido para mantener la cohesión en la configuración y código del proyecto.
+    *   [Lefthook](https://github.com/evilmartians/lefthook): Gestor de Git Hooks eficiente para validaciones locales pre-commit.
 
 ---
 
 ## 📁 Estructura del Repositorio
 
-* `README.md` - Este documento de referencia general.
-* `LICENSE` - Licencia MIT aplicable a los recursos del repositorio.
-* `.no-mistakes.yaml` - Configuración base y por defecto del proxy git.
-* `.understand-anything/config.json` - Configuración estándar de visualización de grafo.
-* `scripts/security_audit.sh` - Script de escaneo de seguridad local (Bumblebee).
-* `mem0.yaml` - Configuración estándar de memoria inteligente para agentes.
-* `AGENTS.md` - Contexto, comandos y directivas operativas estandarizadas para agentes de IA de código.
-* `Dockerfile` - Configuración de contenedor Docker de producción multi-etapa.
-* `nginx.conf` - Configuración del servidor web Nginx optimizado para contenido estático.
+La arquitectura de archivos del proyecto está organizada de la siguiente manera:
+
+```bash
+.
+├── .env                            # Variables de entorno locales
+├── .gitignore                      # Exclusiones de Git
+├── .no-mistakes.yaml               # Configuración del proxy de calidad para commits
+├── AGENTS.md                       # Documentación de agentes de IA y automatizaciones
+├── CONTRIBUTING.md                 # Directrices para contribuir al proyecto
+├── Dockerfile                      # Construcción multi-stage de la aplicación Wiki
+├── LICENSE                         # Licencia del proyecto
+├── LICENSE.txt                     # Términos de licencia alternativos o de dependencias
+├── SECURITY.md                     # Política de divulgación de vulnerabilidades
+├── biome.json                      # Reglas de formato y calidad de Biome
+├── lefthook.yml                    # Configuración de Git Hooks (pre-commit / pre-push)
+├── linux-kernel-sysctl-hardening.md # Guía y configuración para el endurecimiento de sysctl en Linux
+├── mem0.yaml                       # Configuración de persistencia/memoria para integraciones
+├── nginx.conf                      # Configuración de producción de Nginx con foco en seguridad
+├── nginx.md                        # Documentación específica de bastionado de Nginx
+├── openwiki.stderr.log             # Registro de errores del servicio OpenWiki
+├── openwiki.stdout.log             # Registro de salida estándar del servicio OpenWiki
+├── scripts/
+│   ├── security_audit.sh           # Script de auditoría de seguridad local con Bumblebee
+│   └── status.sh                   # Cuadro de mando (dashboard) de conformidad local
+└── package.json (inferido)         # Gestión de dependencias y scripts de construcción de la Wiki
+```
+
+---
+
+## 🚀 Instalación y Ejecución Local
+
+### Requisitos Previos
+
+*   **Docker** y **Docker Compose** instalados en el sistema.
+*   Para ejecutar las auditorías locales, se recomienda tener instalado **Bash** y la herramienta **Bumblebee** (opcional, el script la detectará automáticamente).
+
+### Opción A: Despliegue de la Wiki con Docker (Producción y Consulta)
+
+Para compilar la aplicación OpenWiki y servirla localmente a través del servidor Nginx seguro:
+
+1. Construye la imagen de Docker localmente:
+   ```bash
+   docker build -t how-to-secure-linux-wiki .
+   ```
+
+2. Ejecuta el contenedor exponiendo el puerto seguro:
+   ```bash
+   docker run -d -p 8080:80 --name secure-linux-wiki how-to-secure-linux-wiki
+   ```
+
+3. Accede a la interfaz web en tu navegador: `http://localhost:8080`
+
+### Opción B: Ejecución de Scripts de Seguridad y Cumplimiento
+
+Puedes analizar la seguridad de tu entorno local utilizando los scripts incorporados.
+
+1. **Auditoría de Seguridad (Bumblebee):**
+   Este script analiza las dependencias, configuraciones de red y posibles fugas de información.
+   ```bash
+   chmod +x scripts/security_audit.sh
+   ./scripts/security_audit.sh
+   ```
+
+2. **Dashboard de Estado de Conformidad:**
+   Verifica el estado del repositorio frente a los estándares de calidad antes de realizar contribuciones:
+   ```bash
+   chmod +x scripts/status.sh
+   ./scripts/status.sh
+   ```
+
+---
+
+## ⚙️ Gobernanza del Proyecto
+
+Este repositorio cuenta con un estricto flujo de calidad e integración continua automatizado localmente para garantizar que ninguna configuración insegura o código defectuoso llegue a las ramas principales:
+
+*   **Validación de Formato:** El archivo `biome.json` define reglas estrictas para el código y la documentación. Estas validaciones son ejecutadas automáticamente por **Lefthook** antes de cada commit.
+*   **Git Proxy (no-mistakes):** El archivo `.no-mistakes.yaml` actúa como puerta de enlace local, interceptando los comandos de Git para evitar errores comunes de despliegue o la inclusión de secretos en el historial.
+*   **Auditorías continuas:** Se promueve el uso del script `./scripts/security_audit.sh` como paso previo a cualquier solicitud de cambio (Pull Request).
 
 ---
 *Megacore - Automatizando y estandarizando la calidad del software en Megasoft.*
